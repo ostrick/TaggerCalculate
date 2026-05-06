@@ -1,0 +1,25 @@
+#.SILENT:
+
+.SUFFIXES:   .o .f 
+
+FFLAGS = -ffixed-line-length-none
+F77      = gfortran
+LINK	 = gfortran
+LINKLIB  =  -lm -lgfortran
+#CERNLINK = -L/cern/cernlib/2006b/x86_64/lib -lmathlib -lkernlib -lpacklib
+CERNLINK = -L/cern/cernlib/x86_64_rhel6_4.7.2/2005/lib -lmathlib -lkernlib -lpacklib
+
+# ==== make-rules =========================================================
+
+
+.f.o :
+	echo 'Compiling $<'
+	$(F77) $(FFLAGS) -c $<
+
+
+# ==== executable programs ===============================================
+all:	juegcal4RT1vX2
+
+juegcal4RT1vX2 : juegcal4RT1vX2.o
+		echo Linking juegcal4RT1vX2
+		$(LINK) juegcal4RT1vX2.o $(CERNLINK) $(LINKLIB) -o juegcal4RT1vX2
